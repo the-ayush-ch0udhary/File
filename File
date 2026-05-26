@@ -1,0 +1,50 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
+
+# Open Chrome Browser
+driver = webdriver.Chrome()
+
+# Open Website
+driver.get("https://example.com/login")
+
+# Maximize Window
+driver.maximize_window()
+
+# Check Page Title
+print("Page Title:", driver.title)
+
+# Find Username Field and Enter Username
+username = driver.find_element(By.ID, "username")
+username.send_keys("testuser")
+
+# Find Password Field and Enter Password
+password = driver.find_element(By.ID, "password")
+password.send_keys("testpassword")
+
+# Click Login Button
+login_button = driver.find_element(By.ID, "loginBtn")
+login_button.click()
+
+# Wait for Page Load
+time.sleep(3)
+
+# Check Current URL
+print("Current URL:", driver.current_url)
+
+# Verify Successful Login
+if "dashboard" in driver.current_url:
+    print("Login Successful")
+else:
+    print("Login Failed")
+
+# Check if Logout Button Exists
+try:
+    logout = driver.find_element(By.ID, "logoutBtn")
+    print("Logout button found")
+except:
+    print("Logout button not found")
+
+# Close Browser
+driver.quit()
